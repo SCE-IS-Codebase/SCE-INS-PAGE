@@ -113,7 +113,7 @@ const About = () => {
           <h3 className="text-xl font-semibold mb-4 text-center">Código Fuente</h3>
           <div className="flex justify-center">
             <a 
-              href="https://github.com/ChristianMendozaa/SCE-INS-PAGE" 
+              href="https://github.com/SCE-IS-Codebase/SCE-INS-PAGE" 
               target="_blank" 
               rel="noopener noreferrer"
               className="btn-outline inline-flex items-center"

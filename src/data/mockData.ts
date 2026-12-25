@@ -30,10 +30,10 @@ export interface TeamMember {
   id: string;
   name: string;
   position: string;
-  email: string;
-  whatsapp: string;
-  calendarLink: string;
-  image: string;
+  email?: string;
+  whatsapp?: string;
+  calendarLink?: string;
+  image?: string;
 }
 
 export interface Publication {
@@ -262,7 +262,13 @@ export const allEvents: Event[] = chapters.flatMap(chapter =>
   }))
 );
 
-export const team: TeamMember[] = [];
+// Directiva presentada el 25 de noviembre de 2026 en https://www.instagram.com/p/DgL3OtgGGXL/
+// Correo, WhatsApp, calendario y foto son opcionales: agrégalos solo con permiso de cada persona.
+export const team: TeamMember[] = [
+  { id: "presidenta", name: "Melissa Norelys Lisme García", position: "Presidenta" },
+  { id: "vicepresidenta", name: "Jazmín Nicole Quispe Quispe", position: "Vicepresidenta" },
+  { id: "secretaria", name: "Scarlet Luciana Saavedra Ayarde", position: "Secretaria" },
+];
 
 export const publications: Publication[] = [
   {

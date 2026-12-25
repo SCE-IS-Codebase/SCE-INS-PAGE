@@ -1,6 +1,6 @@
 
 import { Link } from 'react-router-dom';
-import { Facebook, Twitter, Instagram, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
+import { Instagram, Mail, MapPin } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -15,17 +15,8 @@ const Footer = () => {
               Sociedad Científica Estudiantil de Ingeniería de Sistemas, Universidad Católica Boliviana "San Pablo".
             </p>
             <div className="flex space-x-4">
-              <a href="#" aria-label="Facebook" className="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
-                <Facebook size={20} />
-              </a>
-              <a href="#" aria-label="Twitter" className="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
-                <Twitter size={20} />
-              </a>
-              <a href="#" aria-label="Instagram" className="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
+              <a href="https://www.instagram.com/sce.ins/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
                 <Instagram size={20} />
-              </a>
-              <a href="#" aria-label="LinkedIn" className="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
-                <Linkedin size={20} />
               </a>
             </div>
           </div>
@@ -90,14 +81,6 @@ const Footer = () => {
             <p className="text-xs text-gray-600 dark:text-gray-400">
               &copy; {currentYear} Sociedad Científica Estudiantil "Norbert Wiener". Todos los derechos reservados.
             </p>
-            <div className="mt-4 md:mt-0 flex space-x-4">
-              <Link to="/privacy" className="text-xs text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
-                Política de Privacidad
-              </Link>
-              <Link to="/terms" className="text-xs text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
-                Términos de Uso
-              </Link>
-            </div>
           </div>
         </div>
       </div>

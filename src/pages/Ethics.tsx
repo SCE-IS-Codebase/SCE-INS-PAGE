@@ -1,7 +1,7 @@
 
 import { useState, useEffect, useRef } from 'react';
-import { Download, Mail, Phone, Calendar } from 'lucide-react';
-import { values } from '../data/mockData';
+import { Download, Instagram, Mail } from 'lucide-react';
+import { team, values } from '../data/mockData';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 
@@ -107,10 +107,10 @@ const Ethics = () => {
             <h2 className="text-2xl md:text-3xl font-semibold mb-6">Contactos</h2>
             <p className="text-lg text-gray-600 dark:text-gray-300 mb-8">
               ¿Tienes una duda? Para cualquier consulta, puedes contactar a la docente 
-              coordinadora o a los estudiantes de la directiva:
+              coordinadora o a la directiva:
             </p>
             
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="glass-card rounded-xl p-6">
                 <h3 className="text-xl font-semibold mb-3">Ing. Lourdes Peredo</h3>
                 <p className="text-gray-500 dark:text-gray-400 mb-3">Docente Coordinadora de la SCE</p>
@@ -121,34 +121,17 @@ const Ethics = () => {
               </div>
               
               <div className="glass-card rounded-xl p-6">
-                <h3 className="text-xl font-semibold mb-3">Christian Mendoza</h3>
+                <h3 className="text-xl font-semibold mb-3">Directiva de la SCE</h3>
+                <p className="text-gray-500 dark:text-gray-400 mb-3">
+                  {team.map((member) => member.name.split(' ')[0]).join(', ')}
+                </p>
                 <div className="flex items-center text-gray-600 dark:text-gray-300 mb-2">
                   <Mail className="h-4 w-4 mr-2" />
-                  <a href="mailto:christian.mendoza.h@ucb.edu.bo" className="hover:underline">christian.mendoza.h@ucb.edu.bo</a>
-                </div>
-                <div className="flex items-center text-gray-600 dark:text-gray-300 mb-2">
-                  <Phone className="h-4 w-4 mr-2" />
-                  <span>+591 75217073</span>
+                  <a href="mailto:sce.centro@gmail.com" className="hover:underline">sce.centro@gmail.com</a>
                 </div>
                 <div className="flex items-center text-gray-600 dark:text-gray-300">
-                  <Calendar className="h-4 w-4 mr-2" />
-                  <a href="https://calendar.app.google/UwpwzX5gGh1Ad5Mp7" target="_blank" className="hover:underline">Ver calendario</a>
-                </div>
-              </div>
-              
-              <div className="glass-card rounded-xl p-6">
-                <h3 className="text-xl font-semibold mb-3">Cesar Vera</h3>
-                <div className="flex items-center text-gray-600 dark:text-gray-300 mb-2">
-                  <Mail className="h-4 w-4 mr-2" />
-                  <a href="mailto:cesar.vera@ucb.edu.bo" className="hover:underline">cesar.vera@ucb.edu.bo</a>
-                </div>
-                <div className="flex items-center text-gray-600 dark:text-gray-300 mb-2">
-                  <Phone className="h-4 w-4 mr-2" />
-                  <span>+591 73479050</span>
-                </div>
-                <div className="flex items-center text-gray-600 dark:text-gray-300">
-                  <Calendar className="h-4 w-4 mr-2" />
-                  <a href="http://calendar.app.google/cgrfEcY1unvKKUin6" target="_blank" className="hover:underline">Ver calendario</a>
+                  <Instagram className="h-4 w-4 mr-2" />
+                  <a href="https://www.instagram.com/sce.ins/" target="_blank" rel="noopener noreferrer" className="hover:underline">@sce.ins</a>
                 </div>
               </div>
             </div>
