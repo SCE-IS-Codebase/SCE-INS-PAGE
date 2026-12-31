@@ -1,57 +1,32 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, CalendarDays, MapPin, ExternalLink } from 'lucide-react';
-import { chapters, Chapter, projects } from '../../data/mockData';
+import { chapters } from '../../data/mockData';
 import ChapterProjects from './ChapterProjects';
 
 const ChapterPage = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const [chapter, setChapter] = useState<Chapter | null>(null);
-  const [loading, setLoading] = useState(true);
+  // Se busca al dibujar, no después: así la página ya generada lleva el texto del capítulo.
+  const chapter = chapters.find(c => c.id === id);
   const [isVisible, setIsVisible] = useState(false);
-  const [chapterProjects, setChapterProjects] = useState([]);
 
   // Chapter logos mapping - using the new SCE logo for systems
   const chapterLogos: { [key: string]: string } = {
-    'data-science': '/images/Logo - Ciencia de datos.png', // Turquoise logo
-    'security': '/images/Logo - Seguridad de Sistemas.png',    // Orange logo
-    'business': '/images/Logo - Tecnologias empresariales 2.png',    // Green logo
-    'systems': '/images/Logo - Hardware y Software.png'      // Updated main SCE logo
+    'data-science': '/images/capitulo-ciencia-de-datos.webp',
+    'security': '/images/capitulo-seguridad.webp',
+    'business': '/images/capitulo-tecnologia-empresarial.webp',
+    'systems': '/images/capitulo-hardware-software.webp'
   };
 
   // Default SCE logo to use as fallback
-  const defaultLogo = '/images/SCE-LOGO-V4.png';
+  const defaultLogo = '/images/sce-logo.webp';
 
   useEffect(() => {
-    // Simulate fetching data from API
-    setLoading(true);
-    
-    setTimeout(() => {
-      const foundChapter = chapters.find(c => c.id === id);
-      if (foundChapter) {
-        setChapter(foundChapter);
-        
-        // Get projects for this chapter
-        const filteredProjects = projects.filter(p => p.chapterId === id);
-        setChapterProjects(filteredProjects);
-      }
-      setLoading(false);
-      
-      // Trigger entrance animations after a slight delay
-      setTimeout(() => {
-        setIsVisible(true);
-      }, 100);
-    }, 300);
+    setIsVisible(false);
+    const timer = setTimeout(() => setIsVisible(true), 100);
+    return () => clearTimeout(timer);
   }, [id]);
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="w-16 h-16 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>
-      </div>
-    );
-  }
 
   if (!chapter) {
     return (
@@ -97,7 +72,7 @@ const ChapterPage = () => {
             <div className="w-16 h-16 rounded-lg bg-white/10 flex items-center justify-center mr-4">
               <img 
                 src={chapterLogo} 
-                alt={`${chapter.name} Logo`} 
+                alt={`Logo del capítulo ${chapter.name}`} width={48} height={48} 
                 className="w-12 h-12 object-contain"
                 onError={(e) => {
                   // Fallback to default SCE logo if chapter logo fails to load
@@ -139,7 +114,7 @@ const ChapterPage = () => {
             >
               <h2 className="text-2xl font-semibold mb-4">Proyectos del capítulo</h2>
               <ChapterProjects 
-                projects={chapterProjects}
+                projects={projects.filter(p => p.chapterId === id)}
                 colorClass={chapter.colorClass}
                 bgColorClass={chapter.bgColorClass}
               />
@@ -217,7 +192,8 @@ const ChapterPage = () => {
             <div className="overflow-hidden rounded-xl">
               <img 
                 src={chapter.image} 
-                alt={chapter.name} 
+                alt=""
+                loading="lazy"
                 className="w-full h-64 object-cover hover:scale-105 transition-transform duration-500"
               />
             </div>

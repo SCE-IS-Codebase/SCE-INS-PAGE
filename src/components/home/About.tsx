@@ -38,7 +38,7 @@ const About = () => {
         <div className="text-center mb-12">
           <div className="flex justify-center mb-6">
             <img 
-              src="/images/SCE-LOGO-V4.png" 
+              src="/images/sce-logo.webp" 
               alt="SCE Sistemas Logo" 
               className={`w-32 h-32 transition-all duration-700 ${visible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}
             />

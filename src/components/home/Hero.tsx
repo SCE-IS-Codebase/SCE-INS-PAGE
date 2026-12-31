@@ -31,17 +31,22 @@ const Hero = () => {
           <span
             className={`inline-block py-1 px-3 rounded-full bg-primary/10 dark:bg-primary/20 text-primary dark:text-white text-xs font-medium mb-4 transform transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
           >
-            Sociedad Científica Estudiantil UCB
+            Ingeniería de Sistemas · UCB La Paz
           </span>
 
 
           <div className={`flex items-center justify-center mb-6 transition-all duration-700 delay-100 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
             <img
-              src="/images/SCE-LOGO-V4.png"
-              alt="SCE Logo"
+              src="/images/sce-logo.webp"
+              alt="Logo de la SCE Norbert Wiener"
+              width={80}
+              height={80}
               className="h-20 w-20 mr-4"
             />
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold max-w-4xl">
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold max-w-4xl text-left">
+              <span className="block text-base md:text-2xl font-semibold text-gray-600 dark:text-gray-300 mb-1">
+                Sociedad Científica Estudiantil{' '}
+              </span>
               <span className="bg-clip-text text-transparent bg-gradient-to-r from-chapter-data-science via-chapter-security to-chapter-business">
                 Norbert Wiener
               </span>

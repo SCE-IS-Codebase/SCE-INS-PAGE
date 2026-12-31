@@ -8,9 +8,9 @@ export interface PageMeta {
 const SUFFIX = "SCE Norbert Wiener, UCB La Paz";
 
 export const DEFAULT_META: PageMeta = {
-  title: "SCE Norbert Wiener | Sociedad Científica de Ingeniería de Sistemas, UCB La Paz",
+  title: "SCE Norbert Wiener | Ingeniería de Sistemas, UCB La Paz",
   description:
-    "Sociedad Científica Estudiantil Norbert Wiener, de Ingeniería de Sistemas de la Universidad Católica Boliviana en La Paz: investigación, proyectos y cómo ser parte.",
+    "Sociedad Científica Estudiantil de Ingeniería de Sistemas de la Universidad Católica Boliviana, La Paz. Capítulos, proyectos y cómo ser miembro.",
 };
 
 // Las rutas de esta lista son las que se generan como páginas y aparecen en el mapa del sitio.

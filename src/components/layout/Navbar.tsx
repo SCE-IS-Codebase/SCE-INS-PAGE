@@ -62,7 +62,7 @@ const Navbar = ({ isDarkMode, toggleDarkMode }: NavbarProps) => {
           <div className="flex items-center">
             <Link to="/" className="flex items-center">
               <img 
-                src="/images/SCE-LOGO-V4.png" 
+                src="/images/sce-logo.webp" 
                 alt="SCE Logo" 
                 className="h-10 w-10 mr-2" 
               />

@@ -21,6 +21,23 @@ const organization = {
   address: { "@type": "PostalAddress", addressLocality: "La Paz", addressCountry: "BO" },
 };
 
+// Nombre del sitio en los resultados de Google y ruta de cada página («Inicio > Capítulos > …»).
+const website = { "@context": "https://schema.org", "@type": "WebSite", name: "SCE Norbert Wiener", alternateName: organization.name, url: `${site}/`, inLanguage: "es-BO" };
+const breadcrumbs = (route) => {
+  const steps = route.startsWith("/chapter/") ? ["/", "/chapters", route] : ["/", route];
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: steps.map((step, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: step === "/" ? "Inicio" : PAGES[step].title.split(" | ")[0],
+      item: `${site}${step}`,
+    })),
+  };
+};
+const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+
 const page = (route, meta, { index = true } = {}) => {
   const url = `${site}${route}`;
   const head = [
@@ -35,11 +52,14 @@ const page = (route, meta, { index = true } = {}) => {
           `<meta property="og:title" content="${escape(meta.title)}" />`,
           `<meta property="og:description" content="${escape(meta.description)}" />`,
           `<meta property="og:url" content="${url}" />`,
-          `<meta property="og:image" content="${site}/images/SCE-LOGO-V4.png" />`,
-          `<meta name="twitter:card" content="summary" />`,
+          `<meta property="og:image" content="${site}/images/compartir.jpg" />`,
+          `<meta property="og:image:width" content="1200" />`,
+          `<meta property="og:image:height" content="630" />`,
+          `<meta property="og:image:alt" content="Sociedad Científica Estudiantil Norbert Wiener, Ingeniería de Sistemas, UCB La Paz" />`,
+          `<meta name="twitter:card" content="summary_large_image" />`,
         ]
       : [`<meta name="robots" content="noindex" />`]),
-    ...(route === "/" ? [`<script type="application/ld+json">${JSON.stringify(organization)}</script>`] : []),
+    ...(route === "/" ? [jsonLd(website), jsonLd(organization)] : index ? [jsonLd(breadcrumbs(route))] : []),
   ].join("\n    ");
   return template
     .replace(/<title>.*<\/title>\s*<meta name="description"[^>]*>/s, () => head)

@@ -52,10 +52,10 @@ const ChapterCards = () => {
 
   // Chapter logos mapping - using the new SCE logo for systems
   const chapterLogos: { [key: string]: string } = {
-    'data-science': '/images/Logo - Ciencia de datos.png', // Turquoise logo
-    'security': '/images/Logo - Seguridad de Sistemas.png',    // Orange logo
-    'business': '/images/Logo - Tecnologias empresariales 2.png',    // Green logo
-    'systems': '/images/Logo - Hardware y Software.png'      // Updated main SCE logo
+    'data-science': '/images/capitulo-ciencia-de-datos.webp',
+    'security': '/images/capitulo-seguridad.webp',
+    'business': '/images/capitulo-tecnologia-empresarial.webp',
+    'systems': '/images/capitulo-hardware-software.webp'
   };
 
   return (
@@ -122,11 +122,11 @@ const ChapterCard = ({ chapter, isVisible, extendedDescription, leader, logo }: 
           <div className={`w-16 h-16 rounded-lg overflow-hidden flex items-center justify-center ${chapter.bgColorClass.replace('text-white', '')}`}>
             <img 
               src={logo} 
-              alt={`${chapter.name} Logo`} 
+              alt={`Logo del capítulo ${chapter.name}`} width={48} height={48} 
               className="w-12 h-12 object-contain"
               onError={(e) => {
                 // Fallback to main SCE logo if chapter logo fails to load
-                (e.target as HTMLImageElement).src = '/images/SCE-LOGO-V4.png';
+                (e.target as HTMLImageElement).src = '/images/sce-logo.webp';
               }}
             />
           </div>

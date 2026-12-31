@@ -110,7 +110,7 @@ export const chapters: Chapter[] = [
         registerLink: "#register"
       }
     ],
-    image: "https://images.unsplash.com/photo-1518770660439-4636190af475"
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=70"
   },
   {
     id: "security",
@@ -147,7 +147,7 @@ export const chapters: Chapter[] = [
         registerLink: "#register"
       }
     ],
-    image: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d"
+    image: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=800&q=70"
   },
   {
     id: "business",
@@ -184,7 +184,7 @@ export const chapters: Chapter[] = [
         registerLink: "#register"
       }
     ],
-    image: "https://images.unsplash.com/photo-1649972904349-6e44c42644a7"
+    image: "https://images.unsplash.com/photo-1649972904349-6e44c42644a7?auto=format&fit=crop&w=800&q=70"
   },
   {
     id: "systems",
@@ -221,7 +221,7 @@ export const chapters: Chapter[] = [
         registerLink: "#register"
       }
     ],
-    image: "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b"
+    image: "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=800&q=70"
   }
 ];
 
