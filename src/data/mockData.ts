@@ -6,6 +6,7 @@ export interface Chapter {
   id: string;
   name: string;
   description: string;
+  focus: string;
   leader: string;
   colorClass: string;
   bgColorClass: string;
@@ -13,7 +14,7 @@ export interface Chapter {
   longDescription: string;
   researchLines: string[];
   events: Event[];
-  image: string;
+  logo: string;
 }
 
 export interface Event {
@@ -79,6 +80,7 @@ export const chapters: Chapter[] = [
     id: "data-science",
     name: "Ciencia de Datos",
     description: "Investigación aplicada en inteligencia artificial, machine learning y análisis de grandes volúmenes de datos.",
+    focus: "Nos enfocamos en desarrollar técnicas innovadoras para explorar grandes conjuntos de datos, identificar patrones complejos y extraer conocimientos valiosos. Esto implica la aplicación de algoritmos de aprendizaje automático y técnicas de inteligencia artificial para mejorar la capacidad predictiva y la toma de decisiones informada. Nuestro objetivo es avanzar en la comprensión y aplicación de métodos analíticos que impulsen la innovación y mejoren la eficiencia en diversas disciplinas.",
     leader: "Ing. Oswaldo Figueroa",
     colorClass: "text-chapter-data-science",
     bgColorClass: "bg-chapter-data-science",
@@ -110,12 +112,13 @@ export const chapters: Chapter[] = [
         registerLink: "#register"
       }
     ],
-    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=70"
+    logo: "/images/capitulo-ciencia-de-datos.webp"
   },
   {
     id: "security",
     name: "Seguridad de Información",
     description: "Estudio de vulnerabilidades, amenazas y soluciones para la protección de datos y sistemas informáticos.",
+    focus: "Nuestro enfoque se centra en identificar y abordar las debilidades en sistemas de información y redes. Desarrollamos estrategias para evaluar la seguridad de infraestructuras digitales, implementar medidas preventivas y mitigar riesgos. Buscamos fortalecer la resistencia ante amenazas cibernéticas en constante evolución, proporcionando soluciones sólidas y eficaces para garantizar la integridad y confidencialidad de la información.",
     leader: "Ing. Lourdes Peredo",
     colorClass: "text-chapter-security",
     bgColorClass: "bg-chapter-security",
@@ -147,13 +150,14 @@ export const chapters: Chapter[] = [
         registerLink: "#register"
       }
     ],
-    image: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=800&q=70"
+    logo: "/images/capitulo-seguridad.webp"
   },
   {
     id: "business",
     name: "Tecnología Empresarial",
     description: "Aplicación de soluciones tecnológicas innovadoras en el ámbito empresarial y emprendedor.",
-    leader: "Ing. Oswaldo Figueroa y Ing. Lourdes Peredo",
+    focus: "Investigamos y aplicamos tecnologías emergentes para impulsar la modernización y eficiencia en entornos empresariales. Buscamos entender cómo las organizaciones pueden adaptarse y aprovechar las últimas innovaciones tecnológicas para mejorar procesos, optimizar la toma de decisiones y fomentar la innovación continua. Nuestro objetivo es proporcionar soluciones prácticas que impulsen el crecimiento y la competitividad de las empresas.",
+    leader: "Ing. Oswaldo Figueroa e Ing. Lourdes Peredo",
     colorClass: "text-chapter-business",
     bgColorClass: "bg-chapter-business",
     icon: Calendar,
@@ -184,13 +188,14 @@ export const chapters: Chapter[] = [
         registerLink: "#register"
       }
     ],
-    image: "https://images.unsplash.com/photo-1649972904349-6e44c42644a7?auto=format&fit=crop&w=800&q=70"
+    logo: "/images/capitulo-tecnologia-empresarial.webp"
   },
   {
     id: "systems",
     name: "Sistemas, Hardware & Software",
     description: "Desarrollo e integración de componentes de hardware y software para crear soluciones tecnológicas completas.",
-    leader: "Ing. Oswaldo Figueroa y Ing. Lourdes Peredo",
+    focus: "Nos dedicamos a desarrollar técnicas para mejorar el rendimiento y la eficiencia de hardware y software en sistemas informáticos. Exploramos nuevas formas de diseñar arquitecturas de sistemas que maximicen la velocidad y minimicen el consumo de recursos. Nuestro objetivo es avanzar en la creación de sistemas más eficientes y potentes, abordando desafíos clave en la optimización de la tecnología informática.",
+    leader: "Ing. Oswaldo Figueroa e Ing. Lourdes Peredo",
     colorClass: "text-chapter-systems",
     bgColorClass: "bg-chapter-systems",
     icon: Server,
@@ -221,7 +226,7 @@ export const chapters: Chapter[] = [
         registerLink: "#register"
       }
     ],
-    image: "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=800&q=70"
+    logo: "/images/capitulo-hardware-software.webp"
   }
 ];
 
@@ -229,7 +234,7 @@ export const projects: Project[] = [
   {
     id: "proj-1",
     title: "AccesAI",
-    description: "¿Sabías que la seguridad en la entrada de tu universidad puede transformar tu experiencia diaria y fortalecer el sentido de comunidad? AccesAI  es una solución innovadora que transforma la forma en que se controla el acceso en el campus, identificando de manera precisa quién forma parte de la comunidad universitaria y quién no. Gracias a un sistema inteligente y basado en datos verificados, AccesAI garantiza que solo ingresen las personas autorizadas, incrementando la seguridad y generando confianza en el entorno académico.",
+    description: "Control de acceso para el campus. Reconoce quién forma parte de la comunidad universitaria a partir de datos verificados y solo deja entrar a las personas autorizadas.",
     chapterId: "data-science",
     teamSize: 8,
     needsMembers: true,
@@ -238,7 +243,7 @@ export const projects: Project[] = [
   {
     id: "proj-2",
     title: "LipsReader AI",
-    description: "¿Te apasiona la tecnología y quieres ser parte de un proyecto innovador que tiene el poder de cambiar la forma en que nos comunicamos? LipRead AI es una iniciativa en la que todos participarán para desarrollar un modelo de inteligencia artificial capaz de leer los labios y convertirlos en texto, sin necesidad de audio. ¡Y lo mejor de todo es que tú serás parte fundamental del proceso de creación!",
+    description: "Un modelo de inteligencia artificial que lee los labios y los convierte en texto, sin necesidad de audio. Todo el equipo participa en construirlo.",
     chapterId: "data-science",
     teamSize: 8,
     needsMembers: true,
@@ -247,7 +252,7 @@ export const projects: Project[] = [
   {
     id: "proj-3",
     title: "SleepSync AI",
-    description: "¿Sabías que la calidad de tu sueño impacta directamente en tu salud física, mental y rendimiento diario? SleepSync AI es una aplicación innovadora diseñada para ayudar a las personas a mejorar su descanso, mediante un análisis profundo de sus hábitos de sueño y la generación de recomendaciones personalizadas para optimizar su descanso.",
+    description: "Una aplicación que analiza los hábitos de sueño de cada persona y le da recomendaciones para descansar mejor.",
     chapterId: "data-science",
     teamSize: 5,
     needsMembers: true,

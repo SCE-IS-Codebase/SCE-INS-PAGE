@@ -53,28 +53,13 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
-				// Chapter colors - Updated with new brand colors
+				// Tomados del escudo y de los parches de cada capítulo
+				negro: '#02090C',
 				chapter: {
-					'data-science': {
-						DEFAULT: '#38bf4c', // Verde para Ciencia de Datos
-						light: '#9ae6a5',
-						dark: '#2c8c3a'
-					},
-					'security': {
-						DEFAULT: '#F97316', // Naranja para Seguridad
-						light: '#fbd38d',
-						dark: '#c05621'
-					},
-					'business': {
-						DEFAULT: '#4299e1', // Azul para Tecnología Empresarial
-						light: '#a3bffa',
-						dark: '#2b6cb0'
-					},
-					'systems': {
-						DEFAULT: '#0EA5E9', // Celeste para Hardware & Software
-						light: '#7dd3fc',
-						dark: '#0369a1'
-					}
+					'data-science': { DEFAULT: '#17A857', light: '#5FD493', dark: '#0E7A3E' },
+					'security': { DEFAULT: '#F66B1E', light: '#FF9A62', dark: '#B8460A' },
+					'business': { DEFAULT: '#2061B9', light: '#7FB0F2', dark: '#1B52A0' },
+					'systems': { DEFAULT: '#13ADB4', light: '#5CD5DA', dark: '#0A747A' }
 				}
 			},
 			borderRadius: {
@@ -122,7 +107,7 @@ export default {
 				'pulse-subtle': 'pulse-subtle 3s ease-in-out infinite'
 			},
 			fontFamily: {
-				sans: ['San Francisco', 'Inter', 'system-ui', 'sans-serif'],
+				sans: ['Cabin', 'system-ui', 'sans-serif'],
 				serif: ['Georgia', 'serif'],
 				mono: ['SF Mono', 'monospace']
 			},

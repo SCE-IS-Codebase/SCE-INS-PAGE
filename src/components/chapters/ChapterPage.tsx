@@ -1,206 +1,86 @@
-import { useEffect, useState } from 'react';
-import { Link, useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, CalendarDays, MapPin, ExternalLink } from 'lucide-react';
-import { chapters } from '../../data/mockData';
-import ChapterProjects from './ChapterProjects';
+import { Link, useParams } from "react-router-dom";
+import { chapters } from "@/data/mockData";
 
 const ChapterPage = () => {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
   // Se busca al dibujar, no después: así la página ya generada lleva el texto del capítulo.
-  const chapter = chapters.find(c => c.id === id);
-  const [isVisible, setIsVisible] = useState(false);
-
-  // Chapter logos mapping - using the new SCE logo for systems
-  const chapterLogos: { [key: string]: string } = {
-    'data-science': '/images/capitulo-ciencia-de-datos.webp',
-    'security': '/images/capitulo-seguridad.webp',
-    'business': '/images/capitulo-tecnologia-empresarial.webp',
-    'systems': '/images/capitulo-hardware-software.webp'
-  };
-
-  // Default SCE logo to use as fallback
-  const defaultLogo = '/images/sce-logo.webp';
-
-  useEffect(() => {
-    setIsVisible(false);
-    const timer = setTimeout(() => setIsVisible(true), 100);
-    return () => clearTimeout(timer);
-  }, [id]);
+  const chapter = chapters.find((c) => c.id === id);
 
   if (!chapter) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center px-4">
-        <h2 className="text-2xl font-semibold mb-4">Capítulo no encontrado</h2>
-        <p className="text-gray-600 dark:text-gray-300 mb-6">
-          El capítulo que buscas no existe o ha sido removido.
+      <div className="marco py-24">
+        <h1>Este capítulo no existe</h1>
+        <p className="mt-6">
+          <Link to="/chapters" className="enlace">Ver los cuatro capítulos</Link>
         </p>
-        <button 
-          onClick={() => navigate('/chapters')}
-          className="btn-primary"
-        >
-          Ver todos los capítulos
-        </button>
       </div>
     );
   }
 
-  // Get the chapter logo or use default if not found
-  const chapterLogo = chapterLogos[chapter.id] || defaultLogo;
-
   return (
-    <div className="pt-16">
-      {/* Banner with chapter color */}
-      <div 
-        className={`w-full h-64 md:h-80 ${chapter.bgColorClass} relative overflow-hidden transition-all duration-700 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
-      >
-        <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-transparent"></div>
-        
-        {/* Decorative elements */}
-        <div className="absolute top-1/4 -left-20 w-64 h-64 rounded-full bg-white/10 filter blur-3xl"></div>
-        <div className="absolute bottom-1/4 -right-20 w-80 h-80 rounded-full bg-white/5 filter blur-3xl"></div>
-        
-        <div className="container mx-auto px-4 h-full flex flex-col justify-end pb-8">
-          <Link 
-            to="/chapters" 
-            className="inline-flex items-center text-white/80 hover:text-white transition-colors mb-4"
-          >
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Volver a capítulos
-          </Link>
-          <div className="flex items-center">
-            <div className="w-16 h-16 rounded-lg bg-white/10 flex items-center justify-center mr-4">
-              <img 
-                src={chapterLogo} 
-                alt={`Logo del capítulo ${chapter.name}`} width={48} height={48} 
-                className="w-12 h-12 object-contain"
-                onError={(e) => {
-                  // Fallback to default SCE logo if chapter logo fails to load
-                  (e.target as HTMLImageElement).src = defaultLogo;
-                }}
-              />
-            </div>
-            <h1 className="text-3xl md:text-5xl font-bold text-white">{chapter.name}</h1>
+    <article>
+      <header>
+        <div className={chapter.bgColorClass}>
+          <div className="marco pt-8 md:pt-12">
+            <img
+              src={chapter.logo}
+              alt={`Parche del capítulo ${chapter.name}`}
+              width={218}
+              height={240}
+              className="relative z-10 h-44 md:h-60 w-auto -mb-8"
+            />
           </div>
         </div>
-      </div>
-      
-      <div className="section-container py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Main content */}
-          <div 
-            className={`lg:col-span-2 transition-all duration-700 delay-100 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
-          >
-            <div className="glass-card rounded-xl p-6 mb-8">
-              <h2 className="text-2xl font-semibold mb-4">Acerca del capítulo</h2>
-              <p className="text-gray-600 dark:text-gray-300 mb-6">{chapter.longDescription}</p>
-              
-              <div>
-                <h3 className="text-xl font-semibold mb-3">Líneas de investigación</h3>
-                <ul className="space-y-2">
-                  {chapter.researchLines.map((line, index) => (
-                    <li key={index} className="flex items-start">
-                      <span className={`inline-block w-2 h-2 rounded-full ${chapter.bgColorClass} mt-2 mr-3`}></span>
-                      <span className="text-gray-600 dark:text-gray-300">{line}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            
-            {/* Chapter projects section */}
-            {/*<div 
-              className={`transition-all duration-700 delay-150 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'} mb-8`}
-            >
-              <h2 className="text-2xl font-semibold mb-4">Proyectos del capítulo</h2>
-              <ChapterProjects 
-                projects={projects.filter(p => p.chapterId === id)}
-                colorClass={chapter.colorClass}
-                bgColorClass={chapter.bgColorClass}
-              />
-            </div> */}
-            
-            {/* Chapter events 
-            <div 
-              className={`transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
-            >
-              <h2 className="text-2xl font-semibold mb-4">Eventos del capítulo</h2>
-              <div className="space-y-4">
-                {chapter.events.map(event => (
-                  <div key={event.id} className={`glass-card rounded-xl p-6 border-l-4 ${chapter.colorClass.replace('text-', 'border-')}`}>
-                    <h3 className="text-xl font-semibold mb-2">{event.title}</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">{event.description}</p>
-                    
-                    <div className="flex flex-wrap gap-4 text-sm mb-4">
-                      <div className="flex items-center text-gray-500 dark:text-gray-400">
-                        <CalendarDays className="h-4 w-4 mr-1" />
-                        {new Date(event.date).toLocaleDateString('es-ES', {
-                          day: 'numeric',
-                          month: 'long',
-                          year: 'numeric'
-                        })}
-                      </div>
-                      <div className="flex items-center text-gray-500 dark:text-gray-400">
-                        <MapPin className="h-4 w-4 mr-1" />
-                        {event.location}
-                      </div>
-                    </div>
-                    
-                    <a 
-                      href={event.registerLink} 
-                      className={`inline-flex items-center text-sm font-medium ${chapter.colorClass} hover:underline`}
-                    >
-                      Registrarse
-                      <ExternalLink className="ml-1 h-4 w-4" />
-                    </a>
-                  </div>
-                ))}
-              </div>
-            </div>*/}
-          </div>
-          
-          {/* Sidebar */}
-          <div 
-            className={`space-y-6 transition-all duration-700 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
-          >
-            {/* Leader info */}
-            <div className="glass-card rounded-xl p-6">
-              <h3 className="text-xl font-semibold mb-4">Responsable del capítulo</h3>
-              <div className="text-gray-600 dark:text-gray-300">
-                <p className="font-medium text-lg">{chapter.leader}</p>
-                {/* <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                  Contacto: example@ucb.edu.bo
-                </p>*/}
-              </div>
-            </div>
-            
-            {/* Join chapter CTA */}
-            <div className={`rounded-xl p-6 ${chapter.bgColorClass}`}>
-              <h3 className="text-xl font-semibold text-white mb-3">¿Quieres formar parte?</h3>
-              <p className="text-white/90 mb-4">
-                Únete a nuestro capítulo y participa en proyectos de investigación innovadores.
-              </p>
-              <Link 
-                to="/membership"
-                className="inline-block w-full py-3 px-4 bg-white text-center font-medium rounded-lg text-gray-900 hover:shadow-lg transition-all"
-              >
-                Postular ahora
-              </Link>
-            </div>
-            
-            {/* Chapter image */}
-            <div className="overflow-hidden rounded-xl">
-              <img 
-                src={chapter.image} 
-                alt=""
-                loading="lazy"
-                className="w-full h-64 object-cover hover:scale-105 transition-transform duration-500"
-              />
-            </div>
-          </div>
+        <div className="bg-negro text-white">
+          <h1 className="marco pt-14 pb-8">{chapter.name}</h1>
         </div>
+      </header>
+
+      <div className="marco seccion grid gap-12 md:grid-cols-[1fr_17rem]">
+        <div className="max-w-[65ch]">
+          <p className="text-xl">{chapter.longDescription}</p>
+          <p className="mt-5">{chapter.focus}</p>
+
+          <h2 className="mt-12 mb-5">Líneas de investigación</h2>
+          <ul className="space-y-3">
+            {chapter.researchLines.map((line) => (
+              <li key={line} className="flex gap-3">
+                <span aria-hidden="true" className={`mt-2 h-3 w-3 shrink-0 ${chapter.bgColorClass}`} />
+                {line}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <aside className="space-y-8">
+          <div>
+            <h2 className="text-xl md:text-xl">Responsable</h2>
+            <p className="mt-1">{chapter.leader}</p>
+          </div>
+          <div>
+            <h2 className="text-xl md:text-xl">Participa</h2>
+            <p className="mt-1 mb-4">Puedes suscribirte a uno o más capítulos.</p>
+            <Link to="/membership" className="btn-primary">Cómo ser miembro</Link>
+          </div>
+        </aside>
       </div>
-    </div>
+
+      <nav aria-label="Otros capítulos" className="marco pb-16">
+        <h2 className="text-xl md:text-xl mb-3">Otros capítulos</h2>
+        <ul className="flex flex-wrap gap-x-8 gap-y-2">
+          {chapters
+            .filter((other) => other.id !== chapter.id)
+            .map((other) => (
+              <li key={other.id} className="flex items-center gap-2.5">
+                <span aria-hidden="true" className={`h-3 w-3 ${other.bgColorClass}`} />
+                <Link to={`/chapter/${other.id}`} className="underline underline-offset-4 decoration-border hover:decoration-current">
+                  {other.name}
+                </Link>
+              </li>
+            ))}
+        </ul>
+      </nav>
+    </article>
   );
 };
 

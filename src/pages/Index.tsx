@@ -1,60 +1,21 @@
+import Layout from "../components/layout/Layout";
+import Hero from "../components/home/Hero";
+import About from "../components/home/About";
+import ChapterCards from "../components/chapters/ChapterCards";
+import MembershipSection from "../components/membership/MembershipSection";
+import TeamSection from "../components/team/TeamSection";
 
-import { useState, useEffect } from 'react';
-import Hero from '../components/home/Hero';
-import About from '../components/home/About';
-import ChapterCards from '../components/chapters/ChapterCards';
-import MembershipSection from '../components/membership/MembershipSection';
-import EventsCalendar from '../components/events/EventsCalendar';
-import PublicationsSection from '../components/publications/PublicationsSection';
-import TeamSection from '../components/team/TeamSection';
-import Navbar from '../components/layout/Navbar';
-import Footer from '../components/layout/Footer';
-
-const Index = () => {
-  const [isDarkMode, setIsDarkMode] = useState(false);
-
-  useEffect(() => {
-    // Check if user has a preference stored in local storage
-    const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    
-    // If the user has a saved preference, use that. Otherwise, use the system preference
-    if (savedTheme) {
-      setIsDarkMode(savedTheme === 'dark');
-    } else {
-      setIsDarkMode(prefersDark);
-    }
-
-    // Update the document class when the theme changes
-    if (isDarkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, [isDarkMode]);
-
-  const toggleDarkMode = () => {
-    setIsDarkMode(!isDarkMode);
-    localStorage.setItem('theme', isDarkMode ? 'light' : 'dark');
-  };
-
-  return (
-    <div className="min-h-screen bg-white dark:bg-gray-950 overflow-x-hidden">
-      <Navbar isDarkMode={isDarkMode} toggleDarkMode={toggleDarkMode} />
-      
-      <main>
-        <Hero />
-        <About />
-        <ChapterCards />
-        <MembershipSection />
-        {/*<EventsCalendar />
-        <PublicationsSection />*/}
-        <TeamSection />
-      </main>
-      
-      <Footer />
-    </div>
-  );
-};
+const Index = () => (
+  <Layout>
+    <Hero />
+    <About />
+    <section className="marco pb-14 md:pb-20">
+      <h2 className="mb-8">Qué investiga cada capítulo</h2>
+      <ChapterCards />
+    </section>
+    <MembershipSection />
+    <TeamSection />
+  </Layout>
+);
 
 export default Index;

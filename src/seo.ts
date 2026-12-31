@@ -34,7 +34,7 @@ export const PAGES: Record<string, PageMeta> = {
     description: "Proyectos de la SCE de Ingeniería de Sistemas de la UCB La Paz. Postula a uno o propón el tuyo.",
   },
   "/ethics": {
-    title: `Valores y contacto | ${SUFFIX}`,
+    title: `Normas y contacto | ${SUFFIX}`,
     description: "Misión, visión, valores y contactos de la Sociedad Científica Estudiantil Norbert Wiener.",
   },
   ...Object.fromEntries(

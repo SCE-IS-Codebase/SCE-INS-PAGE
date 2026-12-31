@@ -1,91 +1,51 @@
+import { Link } from "react-router-dom";
 
-import { Link } from 'react-router-dom';
-import { Instagram, Mail, MapPin } from 'lucide-react';
+const pages = [
+  { name: "Capítulos", href: "/chapters" },
+  { name: "Proyectos", href: "/projects" },
+  { name: "Membresía", href: "/membership" },
+  { name: "Equipo", href: "/team" },
+  { name: "Normas", href: "/ethics" },
+];
 
-const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
-  return (
-    <footer className="bg-gray-100 dark:bg-gray-900 mt-10">
-      <div className="section-container py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          <div className="space-y-4">
-            <h3 className="text-xl font-semibold">Norbert Wiener</h3>
-            <p className="text-sm text-gray-600 dark:text-gray-400">
-              Sociedad Científica Estudiantil de Ingeniería de Sistemas, Universidad Católica Boliviana "San Pablo".
-            </p>
-            <div className="flex space-x-4">
-              <a href="https://www.instagram.com/sce.ins/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
-                <Instagram size={20} />
-              </a>
-            </div>
-          </div>
-
-          <div>
-            <h4 className="text-lg font-semibold mb-4">Enlaces Rápidos</h4>
-            <ul className="space-y-2">
-              <li>
-                <Link to="/" className="text-sm text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
-                  Inicio
-                </Link>
-              </li>
-              <li>
-                <Link to="/chapters" className="text-sm text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
-                  Capítulos
-                </Link>
-              </li>
-              <li>
-                <Link to="/membership" className="text-sm text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
-                  Membresía
-                </Link>
-              </li>
-              <li>
-                <Link to="/projects" className="text-sm text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
-                  Proyectos
-                </Link>
-              </li>
-              {/*<li>
-                <Link to="/events" className="text-sm text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
-                  Eventos
-                </Link>
-              </li>
-              <li>
-                <Link to="/publications" className="text-sm text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
-                  Publicaciones
-                </Link>
-              </li>*/}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-lg font-semibold mb-4">Contacto</h4>
-            <ul className="space-y-3">
-              <li className="flex items-start">
-                <MapPin size={18} className="mt-0.5 mr-2 text-gray-600 dark:text-gray-400" />
-                <span className="text-sm text-gray-600 dark:text-gray-400">
-                  Av. 14 de Septiembre, La Paz, Bolivia
-                </span>
-              </li>
-              <li className="flex items-center">
-                <Mail size={18} className="mr-2 text-gray-600 dark:text-gray-400" />
-                <a href="mailto:sce.centro@gmail.com" className="text-sm text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
-                  sce.centro@gmail.com
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="mt-10 pt-6 border-t border-gray-200 dark:border-gray-800">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <p className="text-xs text-gray-600 dark:text-gray-400">
-              &copy; {currentYear} Sociedad Científica Estudiantil "Norbert Wiener". Todos los derechos reservados.
-            </p>
-          </div>
-        </div>
+const Footer = () => (
+  <footer className="bg-negro text-white">
+    <div className="marco py-12 grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
+      <div className="flex gap-4 items-start">
+        <img src="/images/sce-logo.webp" alt="" width={72} height={72} loading="lazy" className="h-[72px] w-[72px]" />
+        <p className="max-w-xs">
+          Sociedad Científica Estudiantil “Norbert Wiener”, Ingeniería de Sistemas, Universidad Católica Boliviana “San Pablo”.
+        </p>
       </div>
-    </footer>
-  );
-};
+
+      <ul className="columns-2 md:columns-1 space-y-1.5">
+        {pages.map((page) => (
+          <li key={page.href}>
+            <Link to={page.href} className="hover:underline underline-offset-4">
+              {page.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      <ul className="space-y-1.5">
+        <li>
+          <a href="mailto:sce.centro@gmail.com" className="hover:underline underline-offset-4">sce.centro@gmail.com</a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/sce.ins/" target="_blank" rel="noopener noreferrer" className="hover:underline underline-offset-4">
+            Instagram: @sce.ins
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SCE-IS-Codebase/SCE-INS-PAGE" target="_blank" rel="noopener noreferrer" className="hover:underline underline-offset-4">
+            Código de esta página en GitHub
+          </a>
+        </li>
+        <li>Av. 14 de Septiembre, La Paz, Bolivia</li>
+      </ul>
+    </div>
+  </footer>
+);
 
 export default Footer;

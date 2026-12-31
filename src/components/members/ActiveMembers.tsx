@@ -1,181 +1,99 @@
-import { useState } from 'react';
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { 
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { Filter, UserRound } from 'lucide-react';
+import { useState } from "react";
+import { chapters } from "@/data/mockData";
 
-// Updated mock data to allow members to be in multiple chapters
-const mockMembers = [
-  { id: 5600, initials: "RN", name: "Rachel N.", role: "Miembro", chapters: ["data-science"], joinedYear: "2025" },
-  { id: 5601, initials: "SL", name: "Scarlet L.", role: "Miembro", chapters: ["data-science", "security"], joinedYear: "2025" },
-  { id: 5602, initials: "WB", name: "Wara B.", role: "Miembro", chapters: ["data-science", "business"], joinedYear: "2025" },
-  { id: 5603, initials: "YL", name: "Yorck L.", role: "Miembro", chapters: ["data-science", "business"], joinedYear: "2025" },
-  { id: 5604, initials: "AK", name: "Axl K.", role: "Miembro", chapters: ["data-science", "security"], joinedYear: "2025" },
-  { id: 5605, initials: "AF", name: "Adrián F.", role: "Miembro", chapters: ["data-science", "business"], joinedYear: "2025" },
-  { id: 5606, initials: "MF", name: "Manuel F.", role: "Miembro", chapters: ["data-science", "security"], joinedYear: "2025" },
-  { id: 5607, initials: "AA", name: "Alvaro A.", role: "Miembro", chapters: ["business", "systems"], joinedYear: "2025" },
-  { id: 5608, initials: "JA", name: "Jesus A.", role: "Miembro", chapters: ["security", "systems"], joinedYear: "2025" },
-  { id: 5609, initials: "KC", name: "Kayro C.", role: "Miembro", chapters: ["security", "business", "systems"], joinedYear: "2025" },
-  { id: 5610, initials: "AA", name: "Adrian A.", role: "Miembro", chapters: ["business"], joinedYear: "2025" },
-  { id: 5611, initials: "VC", name: "Valeria C.", role: "Miembro", chapters: ["security", "systems"], joinedYear: "2025" },
-  { id: 5612, initials: "AC", name: "Andres C.", role: "Miembro", chapters: ["data-science", "security", "business", "systems"], joinedYear: "2025" },
-  { id: 1331, initials: "AI", name: "Abel I.", role: "Miembro", chapters: ["data-science"], joinedYear: "2024" },
-  { id: 1337, initials: "CA", name: "Carlos A.", role: "Miembro", chapters: ["security"], joinedYear: "2024" },
-  { id: 1417, initials: "AG", name: "Alvaro G.", role: "Miembro", chapters: ["data-science", "security"], joinedYear: "2024" },
-  { id: 1418, initials: "JV", name: "Jhulianna V.", role: "Miembro", chapters: ["data-science"], joinedYear: "2024" },
-  { id: 1419, initials: "JA", name: "Josue A.", role: "Miembro", chapters: ["security"], joinedYear: "2024" },
-  { id: 1420, initials: "LV", name: "Luciana V.", role: "Miembro", chapters: ["security"], joinedYear: "2024" },
-  { id: 1910, initials: "AF", name: "Andy F.", role: "Miembro", chapters: ["data-science"], joinedYear: "2024" },
-  { id: 2625, initials: "GC", name: "Gino C.", role: "Miembro", chapters: ["data-science"], joinedYear: "2024" },
-  { id: 2671, initials: "AA", name: "Alejandro A.", role: "Miembro", chapters: ["data-science", "security"], joinedYear: "2024" },
-  { id: 3969, initials: "CM", name: "Christian M.", role: "Miembro", chapters: ["data-science"], joinedYear: "2024" },
-  { id: 4203, initials: "MA", name: "Max A.", role: "Miembro", chapters: ["data-science", "security"], joinedYear: "2024" },
-  { id: 4321, initials: "OC", name: "Oscar C.", role: "Miembro", chapters: ["data-science"], joinedYear: "2023" },
-  { id: 5571, initials: "IR", name: "Ignacio R.", role: "Miembro", chapters: ["security"], joinedYear: "2024" },
-  { id: 6808, initials: "CM", name: "Cesar M.", role: "Miembro", chapters: ["data-science"], joinedYear: "2024" },
-  { id: 6973, initials: "AO", name: "Ariel O.", role: "Miembro", chapters: ["security"], joinedYear: "2024" },
-  { id: 7209, initials: "LD", name: "Luis D.", role: "Miembro", chapters: ["security"], joinedYear: "2024" },
-  { id: 7746, initials: "AL", name: "Andrea L.", role: "Miembro", chapters: ["data-science"], joinedYear: "2024" },
-  { id: 8080, initials: "MA", name: "Miguel A.", role: "Miembro", chapters: ["data-science"], joinedYear: "2023" },
-  { id: 8540, initials: "JI", name: "Jaime I.", role: "Miembro", chapters: ["security"], joinedYear: "2024" },
-  { id: 8984, initials: "JJ", name: "Jaicel J.", role: "Miembro", chapters: ["data-science"], joinedYear: "2024" },
+// Solo nombre e inicial del apellido, por privacidad.
+const members = [
+  { id: 5600, name: "Rachel N.", chapters: ["data-science"], joinedYear: 2025 },
+  { id: 5601, name: "Scarlet L.", chapters: ["data-science", "security"], joinedYear: 2025 },
+  { id: 5602, name: "Wara B.", chapters: ["data-science", "business"], joinedYear: 2025 },
+  { id: 5603, name: "Yorck L.", chapters: ["data-science", "business"], joinedYear: 2025 },
+  { id: 5604, name: "Axl K.", chapters: ["data-science", "security"], joinedYear: 2025 },
+  { id: 5605, name: "Adrián F.", chapters: ["data-science", "business"], joinedYear: 2025 },
+  { id: 5606, name: "Manuel F.", chapters: ["data-science", "security"], joinedYear: 2025 },
+  { id: 5607, name: "Alvaro A.", chapters: ["business", "systems"], joinedYear: 2025 },
+  { id: 5608, name: "Jesus A.", chapters: ["security", "systems"], joinedYear: 2025 },
+  { id: 5609, name: "Kayro C.", chapters: ["security", "business", "systems"], joinedYear: 2025 },
+  { id: 5610, name: "Adrian A.", chapters: ["business"], joinedYear: 2025 },
+  { id: 5611, name: "Valeria C.", chapters: ["security", "systems"], joinedYear: 2025 },
+  { id: 5612, name: "Andres C.", chapters: ["data-science", "security", "business", "systems"], joinedYear: 2025 },
+  { id: 1331, name: "Abel I.", chapters: ["data-science"], joinedYear: 2024 },
+  { id: 1337, name: "Carlos A.", chapters: ["security"], joinedYear: 2024 },
+  { id: 1417, name: "Alvaro G.", chapters: ["data-science", "security"], joinedYear: 2024 },
+  { id: 1418, name: "Jhulianna V.", chapters: ["data-science"], joinedYear: 2024 },
+  { id: 1419, name: "Josue A.", chapters: ["security"], joinedYear: 2024 },
+  { id: 1420, name: "Luciana V.", chapters: ["security"], joinedYear: 2024 },
+  { id: 1910, name: "Andy F.", chapters: ["data-science"], joinedYear: 2024 },
+  { id: 2625, name: "Gino C.", chapters: ["data-science"], joinedYear: 2024 },
+  { id: 2671, name: "Alejandro A.", chapters: ["data-science", "security"], joinedYear: 2024 },
+  { id: 3969, name: "Christian M.", chapters: ["data-science"], joinedYear: 2024 },
+  { id: 4203, name: "Max A.", chapters: ["data-science", "security"], joinedYear: 2024 },
+  { id: 4321, name: "Oscar C.", chapters: ["data-science"], joinedYear: 2023 },
+  { id: 5571, name: "Ignacio R.", chapters: ["security"], joinedYear: 2024 },
+  { id: 6808, name: "Cesar M.", chapters: ["data-science"], joinedYear: 2024 },
+  { id: 6973, name: "Ariel O.", chapters: ["security"], joinedYear: 2024 },
+  { id: 7209, name: "Luis D.", chapters: ["security"], joinedYear: 2024 },
+  { id: 7746, name: "Andrea L.", chapters: ["data-science"], joinedYear: 2024 },
+  { id: 8080, name: "Miguel A.", chapters: ["data-science"], joinedYear: 2023 },
+  { id: 8540, name: "Jaime I.", chapters: ["security"], joinedYear: 2024 },
+  { id: 8984, name: "Jaicel J.", chapters: ["data-science"], joinedYear: 2024 },
 ];
 
+const years = [...new Set(members.map((member) => member.joinedYear))].sort((a, b) => b - a);
+const chapterById = Object.fromEntries(chapters.map((chapter) => [chapter.id, chapter]));
 
 const ActiveMembers = () => {
   const [filter, setFilter] = useState<string | null>(null);
-  
-  const filteredMembers = filter 
-    ? mockMembers.filter(member => member.chapters.includes(filter))
-    : mockMembers;
+  const shown = members.filter((member) => !filter || member.chapters.includes(filter));
 
-  const getChapterName = (chapterId: string) => {
-    switch (chapterId) {
-      case 'security':
-        return 'Seguridad';
-      case 'data-science':
-        return 'Ciencia de Datos';
-      case 'business':
-        return 'Tecnología Empresarial';
-      case 'systems':
-        return 'Hardware & Software';
-      default:
-        return '';
-    }
-  };
-
-  const getChapterColor = (chapterId: string) => {
-    switch (chapterId) {
-      case 'security':
-        return 'bg-chapter-security-dark text-white';
-      case 'data-science':
-        return 'bg-chapter-data-science-dark text-white';
-      case 'business':
-        return 'bg-chapter-business-dark text-white';
-      case 'systems':
-        return 'bg-chapter-systems-dark text-white';
-      default:
-        return 'bg-gray-800 text-white';
-    }
-  };
+  const filterButton = (id: string | null, name: string) => (
+    <button
+      key={name}
+      onClick={() => setFilter(id)}
+      aria-pressed={filter === id}
+      className="inline-flex items-center gap-2.5 rounded-md border-2 border-border px-3.5 py-2 font-semibold leading-tight text-left hover:border-primary aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+    >
+      {id && <span aria-hidden="true" className={`h-3.5 w-3.5 shrink-0 ${chapterById[id].bgColorClass}`} />}
+      {name}
+    </button>
+  );
 
   return (
-    <div>
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-8">
-        <div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Miembros Activos</h2>
-          <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl">
-            Nuestros miembros participan en diferentes capítulos según sus áreas de interés.
-          </p>
-        </div>
-        
-        <div className="mt-6 md:mt-0">
-          <div className="relative">
-            <div className="flex items-center space-x-2">
-              <Filter className="h-5 w-5 text-gray-400" />
-              <span className="text-sm text-gray-600 dark:text-gray-300">Filtrar por capítulo:</span>
-            </div>
-            <div className="flex flex-wrap gap-2 mt-2">
-              <button
-                onClick={() => setFilter(null)}
-                className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
-                  filter === null 
-                    ? 'bg-primary text-primary-foreground' 
-                    : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
-                }`}
-              >
-                Todos
-              </button>
-              {['security', 'data-science', 'business', 'systems'].map((chapter) => (
-                <button
-                  key={chapter}
-                  onClick={() => setFilter(chapter)}
-                  className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
-                    filter === chapter 
-                      ? `bg-chapter-${chapter}-dark text-white` 
-                      : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
-                  }`}
-                >
-                  {getChapterName(chapter)}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
+    <section className="marco pb-16 md:pb-24">
+      <h2>Miembros activos</h2>
+      <p className="suave mt-3">Los cuadros de color indican en qué capítulos participa cada persona.</p>
+
+      <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filtrar por capítulo">
+        {filterButton(null, "Todos")}
+        {chapters.map((chapter) => filterButton(chapter.id, chapter.name))}
       </div>
 
-      <div className="rounded-lg border overflow-hidden">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="w-[80px]">Perfil</TableHead>
-              <TableHead>Nombre</TableHead>
-              <TableHead>Rol</TableHead>
-              <TableHead>Capítulos</TableHead>
-              <TableHead className="text-right">Año de ingreso</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {filteredMembers.map((member) => (
-              <TableRow key={member.id}>
-                <TableCell>
-                  <Avatar className="h-9 w-9">
-                    <AvatarFallback className="bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-sm">
-                      {member.initials}
-                    </AvatarFallback>
-                  </Avatar>
-                </TableCell>
-                <TableCell className="font-medium">{member.name}</TableCell>
-                <TableCell>{member.role}</TableCell>
-                <TableCell>
-                  <div className="flex flex-wrap gap-1">
-                    {member.chapters.map(chapter => (
-                      <span 
-                        key={`${member.id}-${chapter}`}
-                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getChapterColor(chapter)}`}
-                      >
-                        {getChapterName(chapter)}
+      <div className="mt-10 space-y-10" aria-live="polite">
+        {years.map((year) => {
+          const group = shown.filter((member) => member.joinedYear === year);
+          return (
+            group.length > 0 && (
+              <div key={year} className="grid gap-x-10 gap-y-3 border-t pt-5 md:grid-cols-[10rem_1fr]">
+                <h3>Desde {year}</h3>
+                <ul className="grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2.5">
+                  {group.map((member) => (
+                    <li key={member.id} className="flex flex-wrap items-center gap-x-3">
+                      {member.name}
+                      <span className="flex gap-1">
+                        {member.chapters.map((id) => (
+                          <span key={id} title={chapterById[id].name} className={`h-3 w-3 ${chapterById[id].bgColorClass}`}>
+                            <span className="sr-only">{chapterById[id].name}. </span>
+                          </span>
+                        ))}
                       </span>
-                    ))}
-                  </div>
-                </TableCell>
-                <TableCell className="text-right">{member.joinedYear}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          );
+        })}
       </div>
-
-      <div className="mt-8 text-center text-gray-500 dark:text-gray-400 text-sm">
-        <p>Respetamos la privacidad de nuestros miembros. Para más información, contáctanos.</p>
-      </div>
-    </div>
+    </section>
   );
 };
 
